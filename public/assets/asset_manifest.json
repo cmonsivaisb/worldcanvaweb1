@@ -1,0 +1,66 @@
+{
+  "game": "WorldCanvas",
+  "version": "0.1.0",
+  "totalAssets": 65,
+  "categories": {
+    "Terreno": {
+      "count": 9,
+      "path": "assets/world/terrain/"
+    },
+    "Naturaleza": {
+      "count": 10,
+      "path": "assets/world/nature/"
+    },
+    "Medieval": {
+      "count": 9,
+      "path": "assets/world/medieval/"
+    },
+    "Moderno": {
+      "count": 9,
+      "path": "assets/world/modern/"
+    },
+    "Antiguo / Ruinas": {
+      "count": 6,
+      "path": "assets/world/ancient/"
+    },
+    "Fantasía": {
+      "count": 6,
+      "path": "assets/world/fantasy/"
+    },
+    "Sci-fi": {
+      "count": 6,
+      "path": "assets/world/scifi/"
+    },
+    "Decoración": {
+      "count": 8,
+      "path": "assets/world/decoration/"
+    }
+  },
+  "assetList": [
+    "grass_tile_01", "dirt_tile_01", "sand_tile_01", "stone_ground_tile_01", "snow_tile_01",
+    "water_tile_01", "lava_tile_01", "road_dirt_straight_01", "road_stone_straight_01",
+    "tree_oak_01", "tree_pine_01", "bush_01", "rock_small_01", "rock_large_01",
+    "flower_patch_01", "mountain_small_01", "mountain_large_01", "lake_small_01", "river_segment_01",
+    "medieval_house_wood_01", "medieval_house_stone_01", "medieval_tower_01", "medieval_wall_straight_01",
+    "medieval_gate_01", "medieval_castle_keep_01", "medieval_bridge_01", "medieval_market_stall_01",
+    "medieval_farm_01",
+    "modern_house_01", "modern_building_small_01", "modern_building_tall_01", "street_lamp_01",
+    "park_bench_01", "road_asphalt_straight_01", "car_parked_01", "city_tree_01", "small_shop_01",
+    "ancient_column_01", "ancient_temple_01", "ancient_ruin_wall_01", "ancient_statue_01",
+    "stone_path_01", "ruin_arch_01",
+    "fantasy_tower_01", "magic_portal_01", "crystal_cluster_01", "giant_tree_01", "elf_house_01",
+    "dark_fortress_01",
+    "scifi_base_01", "scifi_platform_01", "scifi_antenna_01", "scifi_generator_01", "scifi_lab_01",
+    "scifi_turret_decor_01",
+    "barrel_01", "crate_01", "sign_wood_01", "fountain_01", "banner_flag_01", "campfire_01",
+    "fence_straight_01", "statue_small_01"
+  ],
+  "uiAssets": {
+    "icons": ["icon_save", "icon_load", "icon_explore", "icon_edit", "icon_delete", "icon_grid", "icon_rotate", "icon_scale"],
+    "panels": ["panel_bg", "button_primary", "button_secondary", "asset_slot_bg", "category_tab_bg"]
+  },
+  "characterAssets": {
+    "explorer": ["idle_down", "idle_up", "idle_left", "idle_right", "walk_down_01", "walk_down_02", "walk_up_01", "walk_up_02", "walk_left_01", "walk_left_02", "walk_right_01", "walk_right_02"],
+    "path": "assets/characters/explorer/"
+  }
+}

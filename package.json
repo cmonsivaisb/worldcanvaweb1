@@ -1,0 +1,21 @@
+{
+  "name": "worldcanvas",
+  "version": "0.1.0",
+  "description": "WorldCanvas - A 2D top-down creative world builder and explorer",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "generate-assets": "node scripts/generate-assets.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.6",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.10"
+  },
+  "dependencies": {
+    "jimp": "^0.22.12",
+    "phaser": "^3.70.0"
+  }
+}

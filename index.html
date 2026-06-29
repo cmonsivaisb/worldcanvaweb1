@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorldCanvas</title>
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <div id="game-container"></div>
+  <div id="ui-overlay">
+    <div id="top-bar">
+      <div id="title-section">
+        <span id="game-title">WorldCanvas</span>
+        <span id="mode-indicator" class="mode-creator">Modo Creador</span>
+        <span id="tool-indicator" class="tool-indicator tool-select">Seleccionar</span>
+      </div>
+      <div id="top-bar-actions">
+        <div id="tool-btn-group">
+          <button id="btn-tool-select" class="tool-btn tool-btn-active" title="Seleccionar (Esc)">⬆️ Seleccionar</button>
+          <button id="btn-tool-place" class="tool-btn" title="Colocar (click en asset)">➕ Colocar</button>
+          <button id="btn-tool-delete" class="tool-btn" title="Borrar (B)">🗑️ Borrar</button>
+        </div>
+        <span class="btn-separator"></span>
+        <button id="btn-grid" title="Grilla (G)">▦ Grilla</button>
+        <button id="btn-save" title="Guardar (Ctrl+S)">💾 Guardar</button>
+        <button id="btn-load" title="Cargar (Ctrl+O)">📂 Cargar</button>
+        <button id="btn-export" title="Exportar JSON">📤 Exportar</button>
+        <button id="btn-import" title="Importar JSON">📥 Importar</button>
+        <button id="btn-screenshot" title="Capturar pantalla">📷 Foto</button>
+        <button id="btn-guide" title="Guía de controles">❓</button>
+        <span class="btn-separator"></span>
+        <button id="btn-toggle-mode" class="button-primary" title="Cambiar modo (Tab)">🌍 Explorar</button>
+      </div>
+    </div>
+
+    <div id="editor-panel" class="panel">
+      <div id="category-panel">
+        <div id="category-list"></div>
+      </div>
+      <div id="asset-panel">
+        <div id="asset-grid"></div>
+      </div>
+    </div>
+
+    <div id="controls-panel">
+      <div id="ctrl-dpad">
+        <button id="ctrl-up" class="ctrl-btn" title="Arriba (W)">▲</button>
+        <div id="ctrl-dpad-mid">
+          <button id="ctrl-left" class="ctrl-btn" title="Izquierda (A)">◀</button>
+          <span id="ctrl-dpad-center"></span>
+          <button id="ctrl-right" class="ctrl-btn" title="Derecha (D)">▶</button>
+        </div>
+        <button id="ctrl-down" class="ctrl-btn" title="Abajo (S)">▼</button>
+      </div>
+      <div id="ctrl-zoom">
+        <button id="ctrl-zoom-out" class="ctrl-btn" title="Alejar zoom (-)">−</button>
+        <button id="ctrl-zoom-in" class="ctrl-btn" title="Acercar zoom (+)">+</button>
+      </div>
+    </div>
+
+    <div id="selection-panel" class="hidden">
+      <span id="sel-label">Tamaño</span>
+      <span id="sel-scale-val">1.0</span>
+      <div id="sel-scale-btns">
+        <button id="sel-scale-down" class="sel-btn" title="Reducir escala (Q)">−</button>
+        <button id="sel-scale-up" class="sel-btn" title="Aumentar escala (E)">+</button>
+      </div>
+      <span class="sel-sep"></span>
+      <span id="sel-label-rot">Rotación</span>
+      <span id="sel-rot-val">0°</span>
+      <button id="sel-rot-btn" class="sel-btn" title="Rotar (R)">↻</button>
+    </div>
+
+    <div id="status-bar">
+      <span id="status-selection">Ningún asset seleccionado</span>
+      <span id="status-rotation">Rot: 0°</span>
+      <span id="status-scale">Esc: 1.0</span>
+      <span id="status-grid">Grid: ON</span>
+      <span id="status-delete">Borrar: OFF</span>
+      <span id="status-zoom">Zoom: 80%</span>
+      <span id="status-coords">X: 0  Y: 0</span>
+      <span id="status-controls" style="margin-left:auto;color:#555;font-size:10px;">Rueda zoom | Arrastrar panorámica | Click der. arrastrar</span>
+    </div>
+
+    <div id="explore-hud" class="hidden">
+      <div id="explore-controls-hint">
+        <span>WASD: Mover | Tab: Volver al editor</span>
+      </div>
+    </div>
+    <div id="guide-overlay" class="hidden">
+      <div id="guide-modal">
+        <h2>🎮 Controles</h2>
+        <table id="guide-table">
+          <tr><td class="guide-key">W A S D</td><td>Mover cámara</td></tr>
+          <tr><td class="guide-key">Click izq + arrastrar</td><td>Panorámica (modo Seleccionar)</td></tr>
+          <tr><td class="guide-key">Click der + arrastrar</td><td>Panorámica</td></tr>
+          <tr><td class="guide-key">Rueda del ratón</td><td>Zoom</td></tr>
+          <tr><td class="guide-key">+ −</td><td>Zoom</td></tr>
+          <tr><td class="guide-key">Q / E</td><td>Reducir / Aumentar escala</td></tr>
+          <tr><td class="guide-key">R</td><td>Rotar asset</td></tr>
+          <tr><td class="guide-key">B</td><td>Activar/desactivar modo borrar</td></tr>
+          <tr><td class="guide-key">G</td><td>Mostrar/ocultar grilla</td></tr>
+          <tr><td class="guide-key">Esc</td><td>Cancelar selección / salir de modo</td></tr>
+          <tr><td class="guide-key">Tab</td><td>Alternar editor / exploración</td></tr>
+          <tr><td class="guide-key">Supr</td><td>Eliminar asset seleccionado</td></tr>
+          <tr><td class="guide-key">Ctrl+S</td><td>Guardar</td></tr>
+          <tr><td class="guide-key">Ctrl+O</td><td>Cargar</td></tr>
+        </table>
+        <button id="guide-close">Cerrar</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
